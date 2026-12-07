@@ -1,0 +1,15 @@
+# Kişisel test videosu (telifli olabilir, depoya eklenmez)
+widgets/scene/scene.mp4
+widgets/scene/scene-poster.jpg
+widgets/scene/*.webm
+
+# Paketleme çıktıları ve anahtarlar
+dist/
+*.zip
+*.crx
+*.pem
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini

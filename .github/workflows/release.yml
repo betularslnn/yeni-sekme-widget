@@ -1,0 +1,39 @@
+# v ile başlayan bir etiket gönderildiğinde (ör. v0.2.0) eklentiyi zip'ler ve GitHub Release oluşturur.
+name: Sürüm paketle
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Etiket ile manifest sürümünü karşılaştır
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          if [ "$TAG" != "$VER" ]; then
+            echo "Etiket ($TAG) ile manifest.json sürümü ($VER) farklı." >&2
+            exit 1
+          fi
+
+      - name: Eklentiyi zip'le
+        run: |
+          mkdir -p dist
+          zip -r "dist/yeni-sekme-widget-${GITHUB_REF_NAME}.zip" \
+            manifest.json newtab.html popup.html background.js css js widgets \
+            LICENSE README.md PRIVACY.md \
+            -x "widgets/scene/*.mp4" "widgets/scene/*.webm" "widgets/scene/*.jpg" "widgets/scene/*.png"
+
+      - name: Release oluştur
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
