@@ -32,8 +32,23 @@ jobs:
             LICENSE README.md PRIVACY.md \
             -x "widgets/scene/*.mp4" "widgets/scene/*.webm" "widgets/scene/*.jpg" "widgets/scene/*.png"
 
+      - name: Sürüm notunu CHANGELOG'dan hazırla
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '/^## \[/{f=index($0, "[" v "]")>0; next} /^\[[0-9]/{f=0} f' CHANGELOG.md > dist/notes.md
+          {
+            echo ""
+            echo "### Kurulum"
+            echo "1. Aşağıdaki \`yeni-sekme-widget-${GITHUB_REF_NAME}.zip\` dosyasını indirip bir klasöre çıkar."
+            echo "2. \`chrome://extensions\` sayfasında **Geliştirici modu**'nu aç."
+            echo "3. **Paketlenmemiş öğe yükle** ile klasörü seç."
+            echo ""
+            echo "Güncelliyorsan yeni dosyaları aynı klasörün üzerine kopyala ve eklentiyi yenile."
+          } >> dist/notes.md
+
       - name: Release oluştur
         uses: softprops/action-gh-release@v2
         with:
+          name: ${{ github.ref_name }}
           files: dist/*.zip
-          generate_release_notes: true
+          body_path: dist/notes.md
