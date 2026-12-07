@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sayfayı kaydet</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+  body { width: 380px; background: var(--surface); }
+  .pop { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .pop h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .page-card { display: flex; align-items: center; gap: 12px; background: var(--surface2); border-radius: 14px; padding: 12px; }
+  .page-card img { width: 24px; height: 24px; flex: none; }
+  .page-card .t { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .page-card .u { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gchip { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: transparent; font-size: 13px; }
+  .gchip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+  .hint { font-size: 11px; color: var(--dim); text-align: center; }
+</style>
+</head>
+<body>
+<div class="pop">
+  <div class="row" style="justify-content:space-between"><h1 id="heading">Sayfayı kaydet</h1><kbd id="key">Alt+S</kbd></div>
+  <div class="page-card"><img id="fav" alt=""><div style="min-width:0"><div class="t" id="ptitle">…</div><div class="u" id="purl"></div></div></div>
+  <div>
+    <label for="titleInput" style="margin:0 0 6px;display:block;font-size:12px;color:var(--muted)">Başlık</label>
+    <input id="titleInput" class="inp" placeholder="Ana ekranda görünecek ad">
+    <div id="titlePreview" style="font-size:11px;color:var(--dim);margin-top:6px"></div>
+  </div>
+  <div class="seg" role="radiogroup" aria-label="Kayıt türü">
+    <button role="radio" id="modeSolo" aria-checked="false">Tek başına</button>
+    <button role="radio" id="modeGroup" aria-checked="true">Gruba ekle</button>
+  </div>
+  <div id="groupBox">
+    <div class="p-sub" style="margin-top:0">Grup seç</div>
+    <div class="chips" id="chips"></div>
+    <div class="row" id="newRow" style="margin-top:8px" hidden><label class="sr" for="newName">Yeni grup adı</label><input id="newName" class="inp" placeholder="Yeni grup adı"></div>
+  </div>
+  <div>
+    <label for="note" class="lbl" style="margin:0 0 6px;display:block;font-size:12px;color:var(--muted)">Not (isteğe bağlı)</label>
+    <textarea id="note" class="txt" rows="3" placeholder="Bu bağlantıyı neden kaydettin?"></textarea>
+  </div>
+  <div class="row"><button class="btn" id="cancel" style="flex:1">Vazgeç</button><button class="btn primary" id="saveBtn" style="flex:1">Kaydet</button></div>
+  <div class="hint">Ctrl+Enter: kaydet · Esc: kapat</div>
+</div>
+<script type="module" src="js/popup.js"></script>
+</body>
+</html>

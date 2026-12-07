@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeni Sekme</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">Yeni Sekme Widget</div>
+    <nav class="top-nav" aria-label="Üst menü">
+      <a id="gmailLink" class="top-link" href="https://mail.google.com/">Gmail</a>
+      <a class="top-link" href="https://www.google.com/imghp">Görseller</a>
+      <div class="apps-wrap">
+        <button id="appsBtn" class="apps-btn" aria-expanded="false" aria-controls="appsMenu" aria-label="Uygulamalar">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="4" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg>
+          <span id="appsBadge" class="badge" hidden></span>
+        </button>
+        <div id="appsMenu" class="apps-menu" hidden></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="side-col">
+      <section id="calCard" class="card cal" aria-label="Takvim"></section>
+      <section id="scene" class="scene" aria-label="Hareketli pencere">
+        <video id="sceneVideo" src="widgets/scene/scene.mp4" poster="widgets/scene/scene-poster.jpg" muted loop playsinline aria-hidden="true"></video>
+        <img id="sceneImg" alt="" hidden>
+        <canvas id="sceneFreeze" aria-hidden="true" hidden></canvas>
+        <button id="sceneEmpty" class="scene-empty" hidden>+ GIF veya video ekle</button>
+        <button id="sceneChange" class="scene-btn scene-change" aria-label="Hareketli görseli değiştir" title="Değiştir">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+        </button>
+        <button id="scenePause" class="scene-btn" aria-label="Animasyonu durdur"></button>
+        <input id="sceneFile" type="file" accept="image/gif,image/png,image/jpeg,image/webp,video/mp4,video/webm" hidden>
+      </section>
+      <section class="launch-sec" aria-labelledby="launchTitle">
+        <div class="sec-head"><h2 id="launchTitle">Hızlı başlat</h2><span class="muted">Tek tıkla tüm bağlantılar bir sekme grubunda açılır</span></div>
+        <div id="launchers" class="launchers"></div>
+      </section>
+    </div>
+
+    <div class="center-col">
+      <form id="searchForm" class="search" role="search">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A4C55" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label for="q" class="sr">Arama</label>
+        <input id="q" name="q" autocomplete="off" placeholder="Google'da ara veya URL yaz" autofocus>
+        <a id="aiBtn" class="ai-btn" href="https://www.google.com/search?udm=50">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>AI Modu</a>
+      </form>
+
+      <section aria-labelledby="groupsTitle">
+        <div class="sec-head"><h2 id="groupsTitle">Gruplarım</h2><span class="muted">Panelden sürükleyip bırakarak grup ekle</span></div>
+        <div id="groups" class="groups"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span><kbd>Alt+S</kbd> Sayfayı kaydet</span>
+    <span><kbd>Alt+N</kbd> Not ekle</span>
+    <span><kbd>Alt+P</kbd> Paneli aç</span>
+  </footer>
+</div>
+
+<button id="edgeTab" class="edge-tab" aria-label="Düzenleme panelini aç" aria-controls="panel" aria-expanded="false">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#C9C2FF"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+  <span class="edge-label">Düzenle</span>
+  <span class="edge-key">Alt+P</span>
+</button>
+
+<aside id="panel" class="panel" aria-label="Düzenleme paneli" hidden></aside>
+
+<script type="module" src="js/newtab.js"></script>
+</body>
+</html>
