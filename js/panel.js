@@ -87,7 +87,7 @@ function tabGruplar() {
         <button class="btn link" data-act="new-group" data-fk="new-group">+ Yeni grup</button></div>
       ${ui.newGroup ? `<div class="row" style="margin:10px 0"><label class="sr" for="p-gname">Grup adı</label><input id="p-gname" class="inp" placeholder="Grup adı" data-fk="p-gname"><button class="btn primary" data-act="save-group">Oluştur</button></div>` : ''}
       <ul class="list" style="margin-top:10px">${rows}</ul>
-      <p class="info">Bir grubu ana ekrana eklemek için sürükleyip sol taraftaki alana bırak ya da "Gizli" etiketine tıkla.</p>
+      <p class="info">Sırayı değiştirmek için grupları bu listede tutup yukarı ya da aşağı sürükle; ana ekran aynı sırayı izler. Bir grubu ana ekrana eklemek için sol taraftaki alana bırak ya da "Gizli" etiketine tıkla.</p>
     </section>`;
 }
 
@@ -378,15 +378,54 @@ panel.addEventListener('change', async (e) => {
   }
 });
 
+// Gruplar listesinde sürükle-bırak: hem sırayı değiştirir hem de grubu ana ekrana ekleyebilir.
+let dragGid = null;
+let dropTarget = null; // { gid, after }
+const clearDropMarks = () => panel.querySelectorAll('.drop-before, .drop-after').forEach((el) => el.classList.remove('drop-before', 'drop-after'));
+
 panel.addEventListener('dragstart', (e) => {
   const item = e.target.closest('[data-gid].item');
   if (!item) return;
+  dragGid = item.dataset.gid;
+  dropTarget = null;
   e.dataTransfer.setData('text/x-group-id', item.dataset.gid);
   e.dataTransfer.effectAllowed = 'move';
   item.classList.add('dragging');
   document.body.classList.add('dragging');
 });
+panel.addEventListener('dragover', (e) => {
+  const over = e.target.closest('.item[data-gid]');
+  if (!dragGid || !over || over.dataset.gid === dragGid) { clearDropMarks(); dropTarget = null; return; }
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const r = over.getBoundingClientRect();
+  const after = e.clientY > r.top + r.height / 2;
+  if (!dropTarget || dropTarget.gid !== over.dataset.gid || dropTarget.after !== after) {
+    clearDropMarks();
+    over.classList.add(after ? 'drop-after' : 'drop-before');
+    dropTarget = { gid: over.dataset.gid, after };
+  }
+});
+panel.addEventListener('drop', async (e) => {
+  if (!dragGid || !dropTarget) return;
+  e.preventDefault();
+  const moving = dragGid, target = dropTarget;
+  clearDropMarks();
+  dropTarget = null;
+  await update((s) => {
+    const from = s.groups.findIndex((g) => g.id === moving);
+    if (from < 0) return;
+    const [g] = s.groups.splice(from, 1);
+    let to = s.groups.findIndex((x) => x.id === target.gid);
+    if (to < 0) { s.groups.splice(from, 0, g); return; }
+    if (target.after) to++;
+    s.groups.splice(to, 0, g);
+  });
+});
 panel.addEventListener('dragend', (e) => {
   e.target.closest('.item')?.classList.remove('dragging');
   document.body.classList.remove('dragging');
+  clearDropMarks();
+  dragGid = null;
+  dropTarget = null;
 });

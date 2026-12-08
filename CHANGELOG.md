@@ -2,6 +2,12 @@
 
 Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, sürüm numaraları [Semantik Sürümleme](https://semver.org/lang/tr/) kurallarını izler.
 
+## [Yayınlanmamış]
+
+### Eklenenler
+
+- Grupların sırası Düzenle panelindeki Gruplar listesinde yukarı-aşağı sürüklenerek değiştirilebilir; ana ekran aynı sırayı izler.
+
 ## [0.1.0] - 2026-12-07
 
 İlk yayın.
