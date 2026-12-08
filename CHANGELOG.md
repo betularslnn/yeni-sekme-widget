@@ -2,7 +2,7 @@
 
 Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, sürüm numaraları [Semantik Sürümleme](https://semver.org/lang/tr/) kurallarını izler.
 
-## [Yayınlanmamış]
+## [0.1.1] - 2026-12-08
 
 ### Eklenenler
 
@@ -27,4 +27,5 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, 
 - Farklı ekran boyutlarına sığan düzen.
 - Ayarları JSON olarak dışa ve içe aktarma.
 
+[0.1.1]: ../../releases/tag/v0.1.1
 [0.1.0]: ../../releases/tag/v0.1.0
