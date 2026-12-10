@@ -20,9 +20,13 @@ Chrome'un yeni sekme sayfasını kişisel bir çalışma alanına dönüştüren
 - **Ekrana sığan düzen.** Sayfa farklı ekran boyutlarına göre kendini ayarlar; geniş ekranlarda gruplar boş alana yeni sütunlar olarak yayılır.
 - **Yedekleme.** Tüm ayarlar tek bir JSON dosyasına dışa aktarılıp başka bir bilgisayara aktarılabilir.
 
-| Düzenleme paneli | Sayfayı kaydetme penceresi |
+| Düzenleme paneli | Çeviri paneli |
 |---|---|
-| ![Düzenleme paneli](docs/screenshots/panel.png) | ![Sayfayı kaydet](docs/screenshots/kaydet.png) |
+| ![Düzenleme paneli](docs/screenshots/panel.png) | ![Çeviri paneli](docs/screenshots/ceviri.png) |
+
+| Sayfayı kaydetme penceresi |
+|---|
+| ![Sayfayı kaydet](docs/screenshots/kaydet.png) |
 
 ---
 
