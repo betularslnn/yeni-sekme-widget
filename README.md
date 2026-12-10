@@ -10,13 +10,14 @@ Chrome'un yeni sekme sayfasını kişisel bir çalışma alanına dönüştüren
 
 ## Özellikler
 
-- **Gruplar.** Bağlantılarını "Öğrenme", "Kariyer" gibi gruplarda topla. Grupları ana ekrana sürükleyip bırak, istemediğini ana ekrandan kaldır. Bağlantılara ve gruplara not ekle.
+- **Gruplar.** Bağlantılarını "Öğrenme", "Kariyer" gibi gruplarda topla. Grupları ana ekrana sürükleyip bırak, panelde sürükleyerek sırala, istemediğini ana ekrandan kaldır. Her grup 6 bağlantılık sayfalara bölünür; fazlası oklar, sayfa noktaları ya da yana kaydırmayla görülür. Bağlantılara ve gruplara not ekle.
 - **Hızlı başlat butonları.** Birden fazla bağlantıyı tek bir butona bağla. Butona basınca hepsi, butonun adını ve rengini taşıyan bir Chrome sekme grubunda açılır.
 - **Takvim.** Google Takvim'deki etkinliklerin ay görünümünde ve "Yaklaşanlar" zaman çizelgesinde görünür. Aylar arasında gezilebilir; bir güne ya da etkinliğe tıklayınca Google Takvim o günde yeni sekmede açılır.
 - **Bildirim rozeti.** Uygulama ızgarasında Gmail'deki okunmamış e-posta sayısı ve bugün kalan etkinlik sayısı görünür.
-- **Klavye kısayolları.** Herhangi bir sitedeyken sayfayı kaydet, not ekle ya da düzenleme panelini aç.
+- **Klavye kısayolları.** Herhangi bir sitedeyken sayfayı kaydet, not ekle, düzenleme ya da çeviri panelini aç.
 - **Düzenleme paneli.** Sağ kenardaki "Düzenle" çerçevesinden gruplar, butonlar, takvim, bildirimler ve genel ayarlar yönetilir.
-- **Ekrana sığan düzen.** Sayfa farklı ekran boyutlarına göre kendini ayarlar.
+- **Çeviri.** Sağ kenardaki "Çeviri" çerçevesinden açılan panelde Google Çeviri ile metin çevir; dil algılama, dilleri yer değiştirme ve kopyalama dahil.
+- **Ekrana sığan düzen.** Sayfa farklı ekran boyutlarına göre kendini ayarlar; geniş ekranlarda gruplar boş alana yeni sütunlar olarak yayılır.
 - **Yedekleme.** Tüm ayarlar tek bir JSON dosyasına dışa aktarılıp başka bir bilgisayara aktarılabilir.
 
 | Düzenleme paneli | Sayfayı kaydetme penceresi |
@@ -50,6 +51,7 @@ Geliştirici modunda kurulan eklentiler kendiliğinden güncellenmez. Yeni sür�
 | `Alt+S` | Açık sayfayı kaydet (tek başına ya da bir gruba) |
 | `Alt+N` | Açık sayfaya not ekle |
 | `Alt+P` | Düzenleme panelini aç |
+| `Alt+T` | Çeviri panelini aç |
 
 Kısayollar `chrome://extensions/shortcuts` sayfasından değiştirilebilir.
 
@@ -82,7 +84,7 @@ Chrome, yeni sekme sayfası bir eklentiden geliyorsa sayfanın altına eklentini
 
 ## Gizlilik
 
-Tüm verilerin (gruplar, bağlantılar, notlar, ayarlar, takvim adresi, hareketli pencere için seçtiğin dosya) sadece senin tarayıcında tutulur. Eklentinin bir sunucusu yoktur ve hiçbir veri toplamaz. Ayrıntılar: [PRIVACY.md](PRIVACY.md).
+Tüm verilerin (gruplar, bağlantılar, notlar, ayarlar, takvim adresi, hareketli pencere için seçtiğin dosya) sadece senin tarayıcında tutulur. Eklentinin bir sunucusu yoktur ve hiçbir veri toplamaz. Çeviri panelinde yazdığın metin, çevrilmesi için doğrudan Google Çeviri'ye gönderilir. Ayrıntılar: [PRIVACY.md](PRIVACY.md).
 
 ### İstenen izinler
 
@@ -95,6 +97,7 @@ Tüm verilerin (gruplar, bağlantılar, notlar, ayarlar, takvim adresi, hareketl
 | `favicon` | Bağlantıların site ikonlarını göstermek |
 | `mail.google.com` | Gmail okunmamış sayısını okumak |
 | `calendar.google.com` | Takvim etkinliklerini iCal adresinden okumak |
+| `translate.googleapis.com` | Çeviri panelinde metni Google Çeviri ile çevirmek |
 
 ---
 
@@ -112,6 +115,7 @@ Tüm verilerin (gruplar, bağlantılar, notlar, ayarlar, takvim adresi, hareketl
 │   ├── panel.js         Düzenleme paneli (5 sekme)
 │   ├── popup.js         Sayfa kaydetme penceresi
 │   ├── scene-store.js   Hareketli pencere dosyasının saklanması
+│   ├── translate.js     Çeviri paneli
 │   └── ical.js          iCal okuyucu (günlük/haftalık tekrar destekli)
 └── widgets/scene/       İsteğe bağlı varsayılan video (depoda yok)
 ```
@@ -124,6 +128,7 @@ Derleme adımı yoktur: düz HTML, CSS ve JavaScript (ES modülleri). Dosyayı k
 - Saat dilimi bilgisi olan etkinlikler bilgisayarın saatine göre gösterilir.
 - Tek bir takvim adresi bağlanabilir.
 - Arayüz şimdilik sadece Türkçe.
+- Çeviri, Google Çeviri'nin anahtar gerektirmeyen ve resmî olarak belgelenmemiş adresini kullanır; Google bu adresi değiştirirse panel çalışmayabilir. Bu durumda "Google Çeviri'de aç" butonu kullanılabilir.
 
 ## Yol haritası
 

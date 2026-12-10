@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Yeni Sekme Widget",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Gruplar, hızlı başlat butonları, takvim ve bildirimlerle kişiselleştirilebilir yeni sekme sayfası.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvOeYmVUK9LbgtAfqDzR3UfAMAR5XEnALKD7aTy3huFRRNa9Iiw/j/WC7Ix63YIfDPfvUXHGR/DMwNvaTbod2oVIKee4Lvpwqaqgppf24hkpI6seKo4lZ53sRfgRXDtUbk42ZwsTVEn8ftpbi28WTsIlLgmlLsqvj6EQAho1kFyH79nIH5gL7cC10kmSveZhyv3tCBTxoLXP4yyxcYnwQEwTQ5FwgRG4kTRBlY/XMfE/P0x5XphkvcT0Joqd9TBdQJV1QkDMa6ZSRPPZkyxl/dqU1mUladyxQLTDBEUPxGdhkZtyP8W5vw597UfGK9yx1zBeauC3VXfTq/3mYDYJzEwIDAQAB",
   "chrome_url_overrides": {
@@ -23,7 +23,8 @@
   ],
   "host_permissions": [
     "https://mail.google.com/*",
-    "https://calendar.google.com/*"
+    "https://calendar.google.com/*",
+    "https://translate.googleapis.com/*"
   ],
   "commands": {
     "_execute_action": {
@@ -43,6 +44,12 @@
         "default": "Alt+P"
       },
       "description": "Düzenleme panelini aç"
+    },
+    "open-translate": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "Çeviri panelini aç"
     }
   }
 }

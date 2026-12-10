@@ -11,4 +11,11 @@ chrome.commands.onCommand.addListener(async (command) => {
     } catch (e) { /* açık yeni sekme sayfası yok */ }
     chrome.tabs.create({ url: 'newtab.html#panel' });
   }
+  if (command === 'open-translate') {
+    try {
+      const res = await chrome.runtime.sendMessage({ type: 'toggle-translate' });
+      if (res && res.ok) return;
+    } catch (e) { /* açık yeni sekme sayfası yok */ }
+    chrome.tabs.create({ url: 'newtab.html#translate' });
+  }
 });

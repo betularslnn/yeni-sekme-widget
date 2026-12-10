@@ -2,6 +2,18 @@
 
 Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, sürüm numaraları [Semantik Sürümleme](https://semver.org/lang/tr/) kurallarını izler.
 
+## [0.2.0] - 2026-12-10
+
+### Eklenenler
+
+- Çeviri paneli: sağ kenardaki "Çeviri" çerçevesinden ya da `Alt+T` ile açılır. Dil algılama, 24 dil, dilleri yer değiştirme, kopyalama ve metni Google Çeviri'de açma. Seçilen diller hatırlanır.
+- Gruplar 6 bağlantılık sayfalara bölünür. 6'dan fazla bağlantısı olan grupta altta sayfa noktaları ve sağ-sol okları çıkar; sayfalar arasında kaydırarak da geçilebilir.
+
+### Değişenler
+
+- Geniş ekranlarda gruplar sağdaki boş alana yeni sütunlar olarak yayılır.
+- Grup kartları eşit yükseklikte kalır; uzun bağlantı adları en fazla iki satırda kısaltılır.
+
 ## [0.1.1] - 2026-12-08
 
 ### Eklenenler
@@ -27,5 +39,6 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimini, 
 - Farklı ekran boyutlarına sığan düzen.
 - Ayarları JSON olarak dışa ve içe aktarma.
 
+[0.2.0]: ../../releases/tag/v0.2.0
 [0.1.1]: ../../releases/tag/v0.1.1
 [0.1.0]: ../../releases/tag/v0.1.0

@@ -269,3 +269,44 @@ details ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; font-size: 1
 /* Gruplar listesinde sıralama: bırakılacak yeri gösteren çizgi */
 .item.drop-before { box-shadow: 0 -3px 0 0 var(--accent); }
 .item.drop-after { box-shadow: 0 3px 0 0 var(--accent); }
+
+/* Geniş ekran: orta sütun 980px ile sınırlı kalmaz, gruplar sağdaki boşluğa yeni sütunlar olarak yayılır.
+   Arama kutusu eski genişliğinde kalır. */
+.center-col { max-width: none; }
+.search { width: 100%; max-width: 980px; }
+
+/* Çeviri: Düzenle çerçevesinin altında ikinci kenar çerçevesi ve paneli */
+.edge-tab.tr-tab { top: calc(50% + 104px); transform: none; height: 150px; }
+body.tr-open .edge-tab { right: 436px; }
+.tr-body { gap: 16px; }
+.tr-langs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.tr-swap { width: 40px; height: 40px; color: var(--muted); }
+.tr-swap:hover { color: var(--text); }
+.tr-in { min-height: 160px; font-size: 14px; line-height: 1.5; }
+.tr-out { min-height: 140px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; transition: opacity .15s; }
+.tr-out.busy { opacity: .55; }
+.tr-ph { color: var(--dim); }
+.tr-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.tr-ext { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+@media (max-width: 900px) {
+  .edge-tab.tr-tab { top: auto; bottom: 80px; height: 52px; }
+}
+
+/* Gruplar: 6 bağlantılık sayfalar (3 sütun x 2 satır). Fazlası sağa sola kaydırılır;
+   altta ortada sayfa noktaları ve oklar görünür. Tüm kartlar aynı yükseklikte kalır. */
+.gtrack { display: flex; margin-top: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.gtrack::-webkit-scrollbar { display: none; }
+.gpage { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, 92px); gap: 4px; align-content: start; }
+.gpage .tile { min-width: 0; }
+.tile-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.gempty { grid-column: 1 / -1; align-self: center; text-align: center; font-size: 13px; }
+.gnav { display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; margin-top: 6px; }
+.gnav-btn { width: 28px; height: 28px; border-radius: 14px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.gnav-btn:hover:not(:disabled) { background: var(--surface2); color: var(--text); }
+.gnav-btn:disabled { opacity: .3; cursor: default; }
+.gdots { display: flex; align-items: center; gap: 2px; }
+.gdot-btn { width: 16px; height: 24px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+.gdot-btn::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: #3A3C44; transition: width .2s, background .2s; }
+.gdot-btn[aria-current="true"]::before { width: 14px; background: var(--accent); }
+.gdot-btn:hover::before { background: var(--muted); }
+.gdot-btn[aria-current="true"]:hover::before { background: var(--accent); }

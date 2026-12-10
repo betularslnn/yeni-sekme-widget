@@ -186,19 +186,46 @@ function tileLabel(l) {
 }
 function renderGroups() {
   const visible = state.groups.filter((g) => g.visible);
-  const tiles = (g) => g.linkIds.map((id) => state.links[id]).filter(Boolean).map((l) => `
+  const tile = (l) => `
     <a class="tile" href="${esc(l.url)}" title="${esc(l.note ? l.title + ' — ' + l.note : l.title)}">
-      <span class="tile-icon"><img src="${esc(favicon(l.url, 32))}" alt="">${l.note ? '<span class="tile-note" aria-label="Notu var"></span>' : ''}</span>${esc(tileLabel(l))}</a>`).join('');
+      <span class="tile-icon"><img src="${esc(favicon(l.url, 32))}" alt="">${l.note ? '<span class="tile-note" aria-label="Notu var"></span>' : ''}</span><span class="tile-label">${esc(tileLabel(l))}</span></a>`;
+  // Her grup 6 bağlantılık sayfalara bölünür; 6'dan fazlası sağa sola kaydırılarak görülür.
+  const pages = (g) => {
+    const links = g.linkIds.map((id) => state.links[id]).filter(Boolean);
+    if (!links.length) return { html: '<div class="gpage"><span class="muted gempty">Henüz bağlantı yok</span></div>', count: 1 };
+    const out = [];
+    for (let i = 0; i < links.length; i += PAGE_SIZE) out.push(`<div class="gpage">${links.slice(i, i + PAGE_SIZE).map(tile).join('')}</div>`);
+    return { html: out.join(''), count: out.length };
+  };
+  const nav = (g, n) => n < 2 ? '<div class="gnav" aria-hidden="true"></div>' : `
+      <div class="gnav">
+        <button class="gnav-btn" data-gnav="prev" aria-label="${esc(g.name)}: önceki sayfa"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="gdots">${Array.from({ length: n }, (_, i) => `<button class="gdot-btn" data-gpage="${i}" aria-label="Sayfa ${i + 1} / ${n}"></button>`).join('')}</span>
+        <button class="gnav-btn" data-gnav="next" aria-label="${esc(g.name)}: sonraki sayfa"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>`;
   $('groups').innerHTML = `<div class="drop-zone" id="dropZone"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Bırak: grup ana ekrana eklenir</div>`
-    + visible.map((g) => `
-    <article class="group">
+    + visible.map((g) => { const p = pages(g); return `
+    <article class="group" data-group="${esc(g.id)}">
       <div class="group-head"><h3>${esc(g.name)} <span class="count">· ${g.linkIds.length}</span></h3>
         <button class="x-btn" data-hide="${esc(g.id)}" aria-label="${esc(g.name)} grubunu ana ekrandan kaldır" title="Ana ekrandan kaldır">
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       ${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}
-      <div class="tiles">${tiles(g) || '<span class="muted" style="grid-column:1/-1">Henüz bağlantı yok</span>'}</div>
-    </article>`).join('')
+      <div class="gtrack" data-pages="${p.count}">${p.html}</div>${nav(g, p.count)}
+    </article>`; }).join('')
     + (visible.length ? '' : '<div class="empty">Ana ekranda grup yok. Düzenle panelinden bir grubu buraya sürükle.</div>');
+
+  // Her grubun açık olduğu sayfa yeniden çizimden sonra korunur
+  $('groups').querySelectorAll('.group[data-group]').forEach((card) => {
+    const track = card.querySelector('.gtrack');
+    const n = +track.dataset.pages;
+    const i = Math.min(groupPage.get(card.dataset.group) || 0, n - 1);
+    track.scrollLeft = i * track.clientWidth;
+    markPage(card, i);
+    track.addEventListener('scroll', () => {
+      const cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (cur !== groupPage.get(card.dataset.group)) { groupPage.set(card.dataset.group, cur); markPage(card, cur); }
+    }, { passive: true });
+  });
 
   const dz = $('dropZone');
   dz.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
@@ -209,7 +236,30 @@ function renderGroups() {
     if (id) update((st) => { const g = st.groups.find((x) => x.id === id); if (g) g.visible = true; });
   });
 }
+const PAGE_SIZE = 6;
+const groupPage = new Map();
+function markPage(card, i) {
+  const n = +card.querySelector('.gtrack').dataset.pages;
+  card.querySelectorAll('.gdot-btn').forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  const prev = card.querySelector('[data-gnav="prev"]'), next = card.querySelector('[data-gnav="next"]');
+  if (prev) prev.disabled = i <= 0;
+  if (next) next.disabled = i >= n - 1;
+}
+function goPage(card, i) {
+  const track = card.querySelector('.gtrack');
+  const n = +track.dataset.pages;
+  i = Math.max(0, Math.min(n - 1, i));
+  groupPage.set(card.dataset.group, i);
+  markPage(card, i);
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+}
 $('groups').addEventListener('click', (e) => {
+  const card = e.target.closest('.group[data-group]');
+  const nb = e.target.closest('[data-gnav]');
+  if (card && nb) return goPage(card, (groupPage.get(card.dataset.group) || 0) + (nb.dataset.gnav === 'next' ? 1 : -1));
+  const db = e.target.closest('[data-gpage]');
+  if (card && db) return goPage(card, +db.dataset.gpage);
   const b = e.target.closest('[data-hide]');
   if (b) update((st) => { const g = st.groups.find((x) => x.id === b.dataset.hide); if (g) g.visible = false; });
 });
